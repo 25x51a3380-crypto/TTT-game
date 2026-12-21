@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Tic Tac Toe — Premium Edition</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ░░░ ANIMATED BACKGROUND ░░░ -->
+<div class="bg-wrap">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="orb orb4"></div>
+  <div class="stars" id="stars"></div>
+</div>
+
+<!-- ░░░ SCREEN 1 — SETUP ░░░ -->
+<section class="screen active" id="setupScreen">
+  <div class="setup-card glass">
+
+    <div class="game-logo">
+      <span class="logo-x">X</span>
+      <span class="logo-vs">VS</span>
+      <span class="logo-o">🤖</span>
+    </div>
+    <h1 class="game-title">Tic Tac Toe</h1>
+    <p class="game-sub">Player vs AI — Premium Edition</p>
+
+    <div class="players-row">
+
+      <!-- Human Player -->
+      <div class="player-setup" id="p1Setup">
+        <div class="avatar-upload-wrap" onclick="document.getElementById('p1Photo').click()">
+          <div class="avatar-ring ring-x">
+            <img id="p1Preview" src="assets/default-avatar.svg" alt="You" class="avatar-img"/>
+            <div class="avatar-overlay">
+              <span class="upload-icon">📷</span>
+              <span class="upload-text">Upload</span>
+            </div>
+          </div>
+          <div class="player-badge badge-x">X</div>
+        </div>
+        <input type="file" id="p1Photo" accept="image/*" hidden/>
+        <input type="text" id="p1Name" class="name-input glass-input" placeholder="Your Name" maxlength="16" value="Player"/>
+        <div class="player-color-tag tag-x">You — X</div>
+      </div>
+
+      <!-- VS divider -->
+      <div class="vs-divider">
+        <div class="vs-circle glass">VS</div>
+        <div class="vs-line"></div>
+      </div>
+
+      <!-- AI side -->
+      <div class="player-setup ai-setup" id="p2Setup">
+        <div class="ai-avatar-wrap">
+          <div class="avatar-ring ring-o ai-ring">
+            <div class="ai-face" id="aiFaceSetup">🤖</div>
+          </div>
+          <div class="player-badge badge-o">O</div>
+        </div>
+        <div class="ai-label-name">A.I. Opponent</div>
+        <div class="player-color-tag tag-o">AI — O</div>
+
+        <!-- Difficulty selector -->
+        <div class="diff-wrap">
+          <div class="diff-label">Difficulty</div>
+          <div class="diff-btns">
+            <button class="diff-btn" data-diff="easy">😊<br/>Easy</button>
+            <button class="diff-btn active" data-diff="medium">😤<br/>Medium</button>
+            <button class="diff-btn" data-diff="hard">😈<br/>Hard</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="btn-start" id="btnStart">
+      <span class="btn-start-inner">
+        <span class="btn-icon-left">⚡</span>
+        Start Game
+        <span class="btn-icon-right">⚡</span>
+      </span>
+      <span class="btn-shine"></span>
+    </button>
+  </div>
+</section>
+
+<!-- ░░░ SCREEN 2 — GAME ░░░ -->
+<section class="screen" id="gameScreen">
+
+  <!-- Top bar -->
+  <div class="game-topbar glass">
+    <button class="topbar-btn" id="btnBack" title="Back">←</button>
+    <div class="topbar-title">Player vs AI</div>
+    <button class="topbar-btn" id="btnRestartTop" title="Restart">↺</button>
+  </div>
+
+  <!-- Score bar -->
+  <div class="scorebar glass">
+    <div class="score-player score-left">
+      <img id="score1Img" src="assets/default-avatar.svg" class="score-avatar ring-x-sm"/>
+      <div class="score-info">
+        <div class="score-name" id="score1Name">Player</div>
+        <div class="score-num" id="score1Val">0</div>
+      </div>
+      <div class="turn-dot dot-x" id="dot1"></div>
+    </div>
+    <div class="score-center">
+      <div class="draw-label">Draws</div>
+      <div class="draw-num" id="scoreDrawVal">0</div>
+    </div>
+    <div class="score-player score-right">
+      <div class="turn-dot dot-o" id="dot2"></div>
+      <div class="score-info right-align">
+        <div class="score-name" id="score2Name">AI</div>
+        <div class="score-num" id="score2Val">0</div>
+      </div>
+      <div class="ai-score-face ring-o-sm" id="scoreAIFace">🤖</div>
+    </div>
+  </div>
+
+  <!-- Turn indicator -->
+  <div class="turn-bar" id="turnBar">
+    <img id="turnAvatar" src="assets/default-avatar.svg" class="turn-avatar"/>
+    <div class="turn-text" id="turnText">Your Turn</div>
+    <div class="turn-symbol" id="turnSymbol">X</div>
+  </div>
+
+  <!-- Arena: panels + board -->
+  <div class="game-arena">
+
+    <!-- Human Panel (left) -->
+    <div class="player-panel panel-x" id="panel1">
+      <div class="pp-avatar-ring pp-ring-x">
+        <img id="panelImg1" src="assets/default-avatar.svg" class="pp-avatar"/>
+        <div class="pp-active-crown" id="ppCrown1">👑</div>
+      </div>
+      <div class="pp-symbol pp-symbol-x">X</div>
+      <div class="pp-name" id="panelName1">Player</div>
+      <div class="pp-score-wrap">
+        <div class="pp-score" id="panelScore1">0</div>
+        <div class="pp-score-label">Wins</div>
+      </div>
+      <div class="pp-turn-badge" id="ppTurn1">YOUR<br/>TURN</div>
+    </div>
+
+    <!-- Board -->
+    <div class="board-container">
+      <div class="board glass" id="board">
+        <div class="cell" data-i="0"></div>
+        <div class="cell" data-i="1"></div>
+        <div class="cell" data-i="2"></div>
+        <div class="cell" data-i="3"></div>
+        <div class="cell" data-i="4"></div>
+        <div class="cell" data-i="5"></div>
+        <div class="cell" data-i="6"></div>
+        <div class="cell" data-i="7"></div>
+        <div class="cell" data-i="8"></div>
+        <svg class="crack-svg" id="crackSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg class="win-svg" id="winSvg" viewBox="0 0 3 3" xmlns="http://www.w3.org/2000/svg">
+          <line id="winLine" x1="0" y1="0" x2="0" y2="0"/>
+        </svg>
+        <canvas id="breakCanvas" class="break-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- AI Panel (right) -->
+    <div class="player-panel panel-o" id="panel2">
+      <div class="pp-avatar-ring pp-ring-o">
+        <div class="pp-ai-face" id="panelAIFace">🤖</div>
+        <div class="pp-active-crown" id="ppCrown2">👑</div>
+      </div>
+      <div class="pp-symbol pp-symbol-o">O</div>
+      <div class="pp-name" id="panelName2">AI</div>
+      <div class="pp-score-wrap">
+        <div class="pp-score" id="panelScore2">0</div>
+        <div class="pp-score-label">Wins</div>
+      </div>
+      <div class="pp-turn-badge pp-turn-o" id="ppTurn2">AI<br/>THINKING</div>
+      <!-- Difficulty badge -->
+      <div class="pp-diff-badge" id="ppDiffBadge">Medium</div>
+    </div>
+
+  </div><!-- /game-arena -->
+
+  <!-- Controls -->
+  <div class="game-controls">
+    <button class="btn-ctrl glass" id="btnUndo">↩ Undo</button>
+    <button class="btn-ctrl glass btn-new" id="btnNew">New Round</button>
+  </div>
+
+</section>
+
+<!-- ░░░ SCREEN 3 — WIN / DRAW ░░░ -->
+<section class="screen" id="winScreen">
+  <div class="fireworks-wrap"   id="fireworksWrap"></div>
+  <div class="confetti-wrap"    id="confettiWrap"></div>
+  <div class="flowers-fall-wrap" id="flowersFallWrap"></div>
+  <!-- colour paper cannon burst -->
+  <canvas class="paper-canvas" id="paperCanvas"></canvas>
+
+  <div class="win-card glass">
+    <!-- Big floating crown above card -->
+    <div class="crown-wrap" id="crownWrap">👑</div>
+
+    <div class="winner-avatar-wrap" id="winnerAvatarWrap">
+      <div class="winner-avatar-ring">
+        <img id="winnerPhoto" src="assets/default-avatar.svg" class="winner-photo"/>
+        <!-- crown sitting on top of winner photo -->
+        <div class="photo-crown" id="photoCrown">👑</div>
+        <div class="winner-glow-ring"></div>
+      </div>
+    </div>
+
+    <!-- Flowers row -->
+    <div class="flowers-row" id="flowersRow">
+      <span class="flower-emoji" style="--fd:0s">🌸</span>
+      <span class="flower-emoji" style="--fd:0.1s">🌺</span>
+      <span class="flower-emoji" style="--fd:0.2s">🌻</span>
+      <span class="flower-emoji big-flower" style="--fd:0.05s">🌹</span>
+      <span class="flower-emoji" style="--fd:0.15s">🌼</span>
+      <span class="flower-emoji" style="--fd:0.25s">🌷</span>
+      <span class="flower-emoji" style="--fd:0.3s">🌸</span>
+    </div>
+
+    <div class="trophy-row" id="trophyRow">
+      <span class="trophy-emoji" style="animation-delay:0s">🏆</span>
+      <span class="trophy-emoji big" style="animation-delay:0.15s">🏆</span>
+      <span class="trophy-emoji" style="animation-delay:0.3s">🏆</span>
+    </div>
+
+    <div class="congrats-label" id="congratsLabel">CONGRATULATIONS</div>
+    <div class="winner-name"    id="winnerName">Player</div>
+    <div class="winner-subtitle" id="winnerSubtitle">wins this round! 🎉</div>
+
+    <div class="appreciation-row" id="appreciationRow">
+      <span class="appr-msg" id="apprMsg">Outstanding! You are a true champion! 🌟</span>
+    </div>
+
+    <div class="win-score-row">
+      <div class="win-score-item">
+        <div class="wsi-num" id="wsFinal1">0</div>
+        <div class="wsi-label" id="wsName1">You</div>
+      </div>
+      <div class="win-score-item">
+        <div class="wsi-num" id="wsFinalD">0</div>
+        <div class="wsi-label">Draws</div>
+      </div>
+      <div class="win-score-item">
+        <div class="wsi-num" id="wsFinal2">0</div>
+        <div class="wsi-label">AI</div>
+      </div>
+    </div>
+
+    <div class="win-btn-row">
+      <button class="btn-win btn-play-again"  id="btnPlayAgain">▶ Play Again</button>
+      <button class="btn-win btn-restart"     id="btnRestartFull">↺ Full Restart</button>
+    </div>
+  </div>
+</section>
+
+<script src="game.js"></script>
+</body>
+</html>
